@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant QR Generator</title>
+
+    <link rel="icon" href="assets/favicon.svg">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+
+            font-family: Arial, sans-serif;
+
+            background: #f8f5ed;
+            color: #332116;
+
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+
+            padding: 25px;
+
+            background: white;
+
+            border-radius: 18px;
+
+            box-shadow: 0 5px 25px rgba(0,0,0,.07);
+
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+
+            margin: 15px 0;
+
+            border: 1px solid #ddd;
+            border-radius: 10px;
+
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: #332116;
+            color: white;
+
+            font-size: 15px;
+            cursor: pointer;
+
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #59402d;
+        }
+
+        #qr-container {
+            margin: 25px auto 15px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 20px;
+        }
+
+        #qr-container img,
+        #qr-container canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .generated-url {
+            font-size: 12px;
+            color: #777;
+
+            overflow-wrap: anywhere;
+
+            margin-top: 15px;
+        }
+
+        #download-btn {
+            display: none;
+            background: #d9a900;
+            color: #332116;
+            font-weight: bold;
+        }
+
+    </style>
+
+    <!-- QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Restaurant QR Generator</h1>
+
+        <p>Generate a unique QR Code for each restaurant.</p>
+
+        <input
+            type="text"
+            id="restaurant-id"
+            placeholder="Enter Restaurant ID (e.g. tasa-gamal)"
+            value="tasa-gamal"
+        >
+
+        <button id="generate-btn">
+            Generate QR Code
+        </button>
+
+        <div id="qr-container"></div>
+
+        <div id="generated-url" class="generated-url"></div>
+
+        <button id="download-btn">
+            Download QR Code
+        </button>
+
+    </div>
+
+    <script src="js/qr-generator.js"></script>
+
+</body>
+
+</html>
