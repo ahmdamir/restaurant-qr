@@ -1,20 +1,11 @@
 
 const restaurantIdInput = document.getElementById("restaurant-id");
-
 const generateButton = document.getElementById("generate-btn");
-
 const downloadButton = document.getElementById("download-btn");
-
 const qrContainer = document.getElementById("qr-container");
-
 const generatedUrl = document.getElementById("generated-url");
 
-let currentQRCode = null;
-
-
-// Generate QR Code
 function generateQRCode() {
-
     const restaurantId = restaurantIdInput.value.trim();
 
     if (!restaurantId) {
@@ -22,81 +13,65 @@ function generateQRCode() {
         return;
     }
 
-    // Allow only safe ID characters
     if (!/^[a-zA-Z0-9-]+$/.test(restaurantId)) {
         alert("Use only English letters, numbers and hyphens.");
         return;
     }
 
-    // Build restaurant URL
     const restaurantURL = new URL(
-         "https://ahmdamir.github.io/restaurant-qr/"
-        
+        "https://ahmdamir.github.io/restaurant-qr/"
     );
 
     restaurantURL.searchParams.set("id", restaurantId);
 
-    // Clear previous QR
     qrContainer.replaceChildren();
-
     downloadButton.style.display = "none";
 
-    // Generate QR
-    currentQRCode = new QRCode(qrContainer, {
+    new QRCode(qrContainer, {
         text: restaurantURL.href,
-
-        width: 250,
-        height: 250,
-
+        width: 400,
+        height: 400,
         colorDark: "#332116",
         colorLight: "#ffffff",
-
         correctLevel: QRCode.CorrectLevel.H
     });
 
     generatedUrl.textContent = restaurantURL.href;
-
     downloadButton.style.display = "block";
-
 }
 
-
-// Download QR as PNG
 function downloadQRCode() {
+    const qrCanvas = qrContainer.querySelector("canvas");
 
-    const canvas = qrContainer.querySelector("canvas");
-
-    const image = qrContainer.querySelector("img");
-
-    let imageURL;
-
-    if (canvas) {
-        imageURL = canvas.toDataURL("image/png");
-    } else if (image) {
-        imageURL = image.src;
-    } else {
+    if (!qrCanvas) {
         alert("Generate a QR Code first.");
         return;
     }
 
-    const restaurantId = restaurantIdInput.value.trim();
+    // Add a white Quiet Zone around the QR Code.
+    const padding = 40;
+    const outputCanvas = document.createElement("canvas");
+    const outputSize = qrCanvas.width + (padding * 2);
+
+    outputCanvas.width = outputSize;
+    outputCanvas.height = outputSize;
+
+    const context = outputCanvas.getContext("2d");
+
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, outputSize, outputSize);
+
+    context.drawImage(qrCanvas, padding, padding);
 
     const downloadLink = document.createElement("a");
-
-    downloadLink.href = imageURL;
-
-    downloadLink.download = `${restaurantId}-QR.png`;
+    downloadLink.href = outputCanvas.toDataURL("image/png");
+    downloadLink.download =
+        `${restaurantIdInput.value.trim()}-QR.png`;
 
     downloadLink.click();
-
 }
 
-
-// Events
 generateButton.addEventListener("click", generateQRCode);
-
 downloadButton.addEventListener("click", downloadQRCode);
 
-
-// Generate initial QR
 generateQRCode();

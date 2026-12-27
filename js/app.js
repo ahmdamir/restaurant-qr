@@ -73,7 +73,7 @@ const restaurant = {
             name: "Google Maps",
             value: "افتح موقع المطعم و قيمنا",
             icon: "fa-solid fa-map-location-dot",
-            url: "https://www.bing.com/maps/search?v=2&pc=FACEBK&mid=8100&mkt=en-US&fbclid=IwY2xjawWcbpNleHRuA2FlbQIxMABwZG9mAWJyaWQRMTJmMGNtMW9mZVVKVGhtam9zcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfllMsL9v6WSoNOlWtvyi3NrY6_uI7h9z6YVR89fwKNvrow-6slQqqdTSHR5M_aem_aSAbSBwF5eZ1KF-nNTy3Nw&FORM=FBKPL1&q=%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D8%A7%D8%B1%D9%81+%D8%A7%D9%85%D8%A7%D9%85+%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D9%87++%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9+%D8%A8%D8%AC%D9%88%D8%A7%D8%B1+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D9%87+%D9%84%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA+%2C+Beni+Suef%2C+Egypt&cp=29.075301%7E31.098250&lvl=14.8&style=r"
+            url: "https://www.google.com/maps/search/?api=1&query=29.075301,31.098250"
         }
 
     },
@@ -349,7 +349,13 @@ function renderContacts() {
         );
 
         card.className = "contact-card";
-
+        if (
+                item === restaurant.contacts.address ||
+                item === restaurant.contacts.maps
+            )
+            {
+                card.classList.add("contact-card-wide");
+            }
         if (isLink) {
             card.href = item.url;
         }

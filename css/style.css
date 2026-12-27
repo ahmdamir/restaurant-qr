@@ -69,6 +69,8 @@ button {
     text-align: center;
 }
 
+
+
 /* Cover */
 
 .cover-container {
@@ -135,7 +137,6 @@ button {
 .restaurant-info h1 {
     font-size: 27px;
     font-weight: 800;
-
     color: var(--primary-color);
 
     margin-bottom: 5px;
@@ -144,7 +145,7 @@ button {
 .restaurant-info p {
     font-size: 14px;
     color: var(--muted-color);
-
+    font-family: "Rakkas", serif;
     line-height: 1.8;
 }
 
@@ -249,6 +250,10 @@ button {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+}
+
+.contact-card-wide {
+    grid-column: 1 / -1;
 }
 
 .contact-card {
