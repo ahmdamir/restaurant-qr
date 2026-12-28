@@ -100,6 +100,29 @@ const restaurant = {
 
 
 };
+//alert that no of VF-Cash is copied
+function showToast(message, type = "success") {
+    let toast = document.getElementById("copy-toast");
+
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "copy-toast";
+        document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+    toast.className = `copy-toast ${type}`;
+
+    // Restart animation
+    void toast.offsetWidth;
+    toast.classList.add("show");
+
+    clearTimeout(toast.timeoutId);
+
+    toast.timeoutId = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2200);
+}
 
 
 /* =================================
@@ -239,22 +262,14 @@ function createCard(item, options = {}) {
     if (isPayment) {
 
         const copyValue = async () => {
-
-            try {
-
-                await navigator.clipboard.writeText(item.value);
-
-                alert(`${item.name} copied successfully!`);
-
-            } catch (error) {
-
-                alert(
-                    `Could not copy. Please copy manually: ${item.value}`
-                );
-
-            }
-
-        };
+    try {
+        await navigator.clipboard.writeText(item.value);
+        showToast(`تم نسخ رقم رقم ${item.name} بنجاح`);
+    }
+    catch (error) {
+        showToast("تعذر النسخ، حاول مرة أخرى", "error");
+    }
+    };
 
         element.addEventListener("click", copyValue);
 
@@ -324,48 +339,37 @@ function renderSocialLinks() {
 ================================= */
 
 
+
 function renderContacts() {
-
-    const container =
-        document.getElementById("contact-links");
-
+    const container = document.getElementById("contact-links");
     container.replaceChildren();
 
     const contactItems = [
         restaurant.contacts.phone,
         restaurant.contacts.whatsapp,
-        restaurant.contacts.address,
-        restaurant.contacts.maps
+        restaurant.contacts.address
     ];
 
     contactItems.forEach(item => {
-
         if (!item || !item.value) return;
 
+        const isAddress = item === restaurant.contacts.address;
         const isLink = Boolean(item.url);
 
-        const card = document.createElement(
-            isLink ? "a" : "div"
-        );
-
+        const card = document.createElement(isLink ? "a" : "div");
         card.className = "contact-card";
-        if (
-                item === restaurant.contacts.address ||
-                item === restaurant.contacts.maps
-            )
-            {
-                card.classList.add("contact-card-wide");
-            }
-        if (isLink) {
-            card.href = item.url;
+
+        if (isAddress) {
+            card.classList.add("contact-card-wide");
         }
 
-        if (item.url && item.url.startsWith("http")) {
+        if (isLink) {
+            card.href = item.url;
             card.target = "_blank";
             card.rel = "noopener noreferrer";
         }
 
-        // Icon
+        // Main Icon
         const iconContainer = document.createElement("div");
         iconContainer.className = "link-icon";
 
@@ -387,28 +391,39 @@ function renderContacts() {
         info.append(title, value);
 
         // Action Icon
-        const action = document.createElement("div");
-        action.className = "card-action";
-
-        const actionIcon = document.createElement("i");
-
-        actionIcon.className = isLink
-            ? "fa-solid fa-arrow-up-right-from-square"
-            : "fa-solid fa-info-circle";
-
-        action.appendChild(actionIcon);
-
-        card.append(
-            iconContainer,
-            info,
-            action
+        const action = document.createElement(
+            isAddress ? "a" : "div"
         );
 
+        action.className = "card-action";
+
+        if (isAddress) {
+            action.href = restaurant.contacts.maps.url;
+            action.target = "_blank";
+            action.rel = "noopener noreferrer";
+            action.title = "Open in Google Maps";
+            action.setAttribute("aria-label", "Open in Google Maps");
+
+            const mapsImage = document.createElement("img");
+            mapsImage.src = "assets/images/google-maps.webp";
+            mapsImage.alt = "Google Maps";
+
+            action.appendChild(mapsImage);
+        } else {
+            const actionIcon = document.createElement("i");
+
+            actionIcon.className = isLink
+                ? "fa-solid fa-arrow-up-right-from-square"
+                : "fa-solid fa-info-circle";
+
+            action.appendChild(actionIcon);
+        }
+
+        card.append(iconContainer, info, action);
         container.appendChild(card);
-
     });
-
 }
+
 
 
 
@@ -484,20 +499,14 @@ function renderPayments() {
 
         // Copy Function
         const copyValue = async () => {
-
-            try {
-
-                await navigator.clipboard.writeText(item.value);
-
-                alert(`${item.name} copied successfully!`);
-
-            } catch (error) {
-
-                alert("Unable to copy. Please copy manually.");
-
+             try {
+             await navigator.clipboard.writeText(item.value);
+             showToast(`تم نسخ رقم ${item.name} بنجاح`);
             }
-
-        };
+            catch (error) {
+                showToast("تعذر النسخ، حاول مرة أخرى", "error");
+            }
+};
 
         card.addEventListener("click", copyValue);
 

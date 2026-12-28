@@ -344,10 +344,6 @@ button {
 
 @media (max-width: 360px) {
 
-    .contact-grid {
-        grid-template-columns: 1fr;
-    }
-
     .contact-card {
         min-height: 75px;
     }
@@ -565,4 +561,112 @@ button {
         padding: 11px;
     }
 
+}
+
+
+
+
+/* Copy Toast Notification */
+
+.copy-toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    z-index: 9999;
+
+    padding: 12px 22px;
+    border-radius: 12px;
+
+    background: #332116;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -15px);
+
+    transition: opacity 0.25s ease,
+                transform 0.25s ease,
+                visibility 0.25s ease;
+}
+
+.copy-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.copy-toast.success {
+    border-right: 4px solid #25d366;
+}
+
+.copy-toast.error {
+    border-right: 4px solid #e74c3c;
+}
+
+/* Google Maps Link inside Address Card */
+
+.address-map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-top: 10px;
+
+    color: #4285f4;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.address-map-link:hover {
+    text-decoration: underline;
+}
+
+/* Contact Layout */
+
+#contact-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#contact-links .contact-card-wide {
+    grid-column: 1 / -1;
+}
+
+
+.address-map-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    width: 32px;
+    height: 32px;
+}
+
+.address-map-icon img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.address-map-icon:hover img {
+    transform: scale(1.15);
+}
+
+.card-action img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+}
+
+.card-action:has(img) {
+    cursor: pointer;
 }
